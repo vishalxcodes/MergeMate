@@ -29,7 +29,17 @@
 <link rel="icon" type="image/png" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-<script>(function(s){s.dataset.zone='12267180',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&]noads=1/.test(q)) localStorage.setItem("noads", "1");   // ads off in THIS browser
+    if (/[?&]noads=0/.test(q)) localStorage.removeItem("noads");     // ads on again
+    if (localStorage.getItem("noads") === "1") return;
+  } catch (e) {}
+  (function(s){s.dataset.zone='12267180',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+})();
+</script>
   </head>
   <body>
     <div id="app"></div>
